@@ -28,9 +28,11 @@ public class CotubaService {
 
         Path diretorioDosMD = parametrosCotuba.getDiretorioDosMD();
 
-        List<Capitulo> capitulos = repositorioMarkdowns.buscar(diretorioDosMD);
+        List<Markdown> markdowns = repositorioMarkdowns.buscar(diretorioDosMD);
 
-        renderizadorMarkdown.renderizar(capitulos);
+        List<Capitulo> capitulos = renderizadorMarkdown.renderizar(markdowns);
+
+        renderizadorMarkdown.renderizar(markdowns);
 
         var ebook = new Ebook();
 

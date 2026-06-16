@@ -14,15 +14,17 @@ import java.util.List;
 public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
 
     @Override
-    public void renderizar(List<Capitulo> capitulos) {
+    public List<Capitulo> renderizar(List<Markdown> markdowns) {
 
-        capitulos.forEach(capitulo -> {
+        return markdowns.stream().map(markdown -> {
+
+            var capitulo = new Capitulo();
 
             Parser parser = Parser.builder().build();
             Node document = null;
             try {
-                String markdown = capitulo.getMarkdown();
-                document = parser.parse(markdown);
+                capitulo.setMarkdown(markdown);
+                document = parser.parse(markdown.contudo());
                 document.accept(new AbstractVisitor() {
                     @Override
                     public void visit(Heading heading) {
@@ -40,7 +42,7 @@ public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
 
                 });
             } catch (Exception ex) {
-                throw new IllegalStateException("Erro ao fazer parse do arquivo " + capitulo.getArquivoMarkdown(), ex);
+                throw new IllegalStateException("Erro ao fazer parse do arquivo " + markdown.arquivo(), ex);
             }
 
             try {
@@ -50,9 +52,12 @@ public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
                 capitulo.setHtml(html);
 
             } catch (Exception ex) {
-                throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + capitulo.getArquivoMarkdown(), ex);
+                throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + markdown.arquivo(), ex);
             }
-        });
+
+            return capitulo;
+
+        }).toList();
 
     }
 }

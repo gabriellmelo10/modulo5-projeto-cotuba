@@ -5,8 +5,7 @@ import java.nio.file.Path;
 public class Capitulo {
 
     private String titulo;
-    private Path arquivoMarkdown;
-    private String markdown;
+    private Markdown markdown;
     private String html;
 
     public String getTitulo() {
@@ -17,19 +16,11 @@ public class Capitulo {
         this.titulo = titulo;
     }
 
-    public Path getArquivoMarkdown() {
-        return arquivoMarkdown;
-    }
-
-    public void setArquivoMarkdown(Path arquivoMarkdown) {
-        this.arquivoMarkdown = arquivoMarkdown;
-    }
-
-    public String getMarkdown() {
+    public Markdown getMarkdown() {
         return markdown;
     }
 
-    public void setMarkdown(String markdown) {
+    public void setMarkdown(Markdown markdown) {
         this.markdown = markdown;
     }
 
