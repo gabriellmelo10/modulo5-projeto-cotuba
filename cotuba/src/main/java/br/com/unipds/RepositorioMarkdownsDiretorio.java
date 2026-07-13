@@ -29,7 +29,9 @@ public class RepositorioMarkdownsDiretorio implements RepositorioMarkdowns {
             return arquivosMD.stream().map(arquivoMD -> {
                 try {
                     String conteudo = Files.readString(arquivoMD);
-                    return new  Markdown(conteudo, arquivoMD);
+
+                    return new Markdown(conteudo, arquivoMD);
+
                 } catch (IOException ex) {
                     throw new IllegalStateException("Erro ao ler arquivo: " + arquivoMD, ex);
                 }

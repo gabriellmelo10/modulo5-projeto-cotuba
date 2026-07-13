@@ -1,6 +1,7 @@
 package br.com.unipds;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import org.commonmark.node.AbstractVisitor;
 import org.commonmark.node.Heading;
 import org.commonmark.node.Node;
@@ -13,6 +14,7 @@ import java.util.List;
 @ApplicationScoped
 public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
 
+
     @Override
     public List<Capitulo> renderizar(List<Markdown> markdowns) {
 
@@ -24,6 +26,7 @@ public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
             Parser parser = Parser.builder().build();
             Node document = null;
             try {
+
                 document = parser.parse(markdown.conteudo());
                 document.accept(new AbstractVisitor() {
                     @Override
@@ -32,7 +35,6 @@ public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
                             // capítulo
                             String tituloDoCapitulo = ((Text) heading.getFirstChild()).getLiteral();
                             capituloBuilder.titulo(tituloDoCapitulo);
-                            // TODO: usar título do capítulo
                         } else if (heading.getLevel() == 2) {
                             // seção
                         } else if (heading.getLevel() == 3) {
@@ -56,7 +58,6 @@ public class RenderizadorMarkdownCommonmark implements RenderizadorMarkdown {
             }
 
             return capituloBuilder.build();
-
         }).toList();
 
     }
