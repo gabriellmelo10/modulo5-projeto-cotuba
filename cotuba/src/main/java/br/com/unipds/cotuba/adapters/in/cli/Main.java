@@ -7,8 +7,8 @@ import jakarta.enterprise.inject.se.SeContainerInitializer;
 
 public class Main {
 
-    void main(String[] args) {
-        int exitCode = executar(args);
+    public static void main(String[] args) {
+        int exitCode = new Main().executar(args);
         if (exitCode != 0) {
             System.exit(exitCode);
         }
