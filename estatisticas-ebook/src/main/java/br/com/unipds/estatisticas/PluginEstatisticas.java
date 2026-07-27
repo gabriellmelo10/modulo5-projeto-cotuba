@@ -10,7 +10,6 @@ import org.jsoup.nodes.Document;
 
 public class PluginEstatisticas implements CotubaPluginAposGeracao {
 
-
     public void aposGeracao(Ebook ebook) {
 
         var contadorPalavras = new ContadorPalavras();
